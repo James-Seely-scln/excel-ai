@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Database Explorer</title>
+
+    <!-- Office JavaScript API -->
+    <script type="text/javascript" src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+    <!-- Fluent UI Core (includes icons) -->
+    <link rel="stylesheet"
+        href="https://res-1.cdn.office.net/files/fabric-cdn-prod_20230815.002/office-ui-fabric-core/11.1.0/css/fabric.min.css" />
+    <link href="taskpane.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body class="ms-Fabric">
+    <!-- Notification bar -->
+    <div id="notification" class="ms-font-m" style="display:none;"></div>
+
+    <div id="app-container">
+        <!-- Sidebar -->
+        <div id="sidebar">
+            <h2 class="ms-font-xl"><i class="ms-Icon ms-Icon--Database"></i> Tables</h2>
+            <ul id="table-list" class="ms-List"></ul>
+            <button id="new-table-btn" class="ms-Button ms-Button--primary" style="width:100%; margin-top:12px;">
+                <i class="ms-Icon ms-Icon--Add"></i> New Table
+            </button>
+            <hr />
+            <button id="refresh-btn" class="ms-Button">
+                <i class="ms-Icon ms-Icon--Refresh"></i> Refresh
+            </button>
+        </div>
+
+        <!-- Main content -->
+        <div id="main-content">
+            <!-- Toolbar -->
+            <div id="table-toolbar">
+                <h2 id="current-table-name" class="ms-font-xl">Select a table</h2>
+                <div>
+                    <button id="add-row-btn" class="ms-Button ms-Button--primary">
+                        <i class="ms-Icon ms-Icon--Add"></i> Add Row
+                    </button>
+                    <button id="delete-row-btn" class="ms-Button">
+                        <i class="ms-Icon ms-Icon--Delete"></i> Delete Row
+                    </button>
+                    <button id="save-changes-btn" class="ms-Button ms-Button--primary" disabled>
+                        <i class="ms-Icon ms-Icon--Save"></i> Save
+                    </button>
+                    <button id="edit-schema-btn" class="ms-Button">
+                        <i class="ms-Icon ms-Icon--Settings"></i> Edit Schema
+                    </button>
+                </div>
+            </div>
+
+            <!-- Data grid -->
+            <div id="grid-container">
+                <table id="data-grid" class="ms-Table">
+                    <thead></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <!-- Advanced SQL Console (collapsible) -->
+            <details id="sql-console">
+                <summary class="ms-font-m" style="cursor:pointer; padding:8px 0;">
+                    <i class="ms-Icon ms-Icon--ChevronRight"></i> Advanced: Run SQL
+                </summary>
+                <div>
+                    <textarea id="sql-input" rows="2" placeholder="Enter SQL query..."></textarea>
+                    <button id="sql-run-btn" class="ms-Button ms-Button--primary">
+                        <i class="ms-Icon ms-Icon--Play"></i> Run
+                    </button>
+                    <div id="sql-output" class="ms-font-m"></div>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <!-- Modal overlay (hidden by default) -->
+    <div id="modal-overlay" style="display:none;">
+        <div id="modal-box" class="ms-BasicModal">
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <script type="module" src="taskpane.js"></script>
+    <!-- Custom Confirm Modal -->
+    <div id="confirm-overlay" style="display:none;">
+        <div id="confirm-box" class="ms-BasicModal">
+            <p id="confirm-message" class="ms-font-m"></p>
+            <div style="display:flex; gap:8px; margin-top:16px;">
+                <button id="confirm-yes" class="ms-Button ms-Button--primary">Yes</button>
+                <button id="confirm-no" class="ms-Button">No</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

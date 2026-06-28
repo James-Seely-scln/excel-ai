@@ -1,0 +1,290 @@
+/* taskpane.css */
+html,
+body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Segoe UI', sans-serif;
+    background: #f5f5f5;
+}
+
+#notification {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 8px 16px;
+    font-weight: 500;
+}
+
+#app-container {
+    display: flex;
+    height: calc(100vh - 40px);
+    /* account for notification */
+    overflow: hidden;
+}
+
+/* Sidebar */
+#sidebar {
+    width: 220px;
+    background: white;
+    padding: 16px;
+    border-right: 1px solid #ddd;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+#sidebar h2 {
+    margin-top: 0;
+    font-weight: 600;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 8px;
+}
+
+#table-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#table-list .ms-ListItem {
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.2s;
+}
+
+#table-list .ms-ListItem:hover {
+    background: #eaeaea;
+}
+
+#refresh-btn {
+    width: 100%;
+    margin-top: 8px;
+}
+
+/* Main */
+#main-content {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Toolbar */
+#table-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+#table-toolbar h2 {
+    margin: 0;
+    font-weight: 600;
+}
+
+#table-toolbar>div button {
+    margin-left: 6px;
+}
+
+/* Grid */
+#grid-container {
+    flex: 1;
+    overflow: auto;
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    padding: 8px;
+    min-height: 200px;
+}
+
+#data-grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+#data-grid th {
+    background: #f0f0f0;
+    text-align: left;
+    padding: 8px 6px;
+    border-bottom: 2px solid #ccc;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+#data-grid td {
+    padding: 4px 6px;
+    border-bottom: 1px solid #eee;
+    vertical-align: middle;
+}
+
+#data-grid td input[type="text"] {
+    width: 100%;
+    border: 1px solid transparent;
+    background: transparent;
+    padding: 4px;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+#data-grid td input[type="text"]:focus {
+    border-color: #0078d7;
+    background: white;
+    outline: none;
+}
+
+#data-grid .row-selector {
+    margin: 0;
+}
+
+/* SQL Console (collapsible) */
+#sql-console {
+    margin-top: 16px;
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    padding: 8px 12px;
+    flex-shrink: 0;
+}
+
+#sql-console summary {
+    outline: none;
+    user-select: none;
+    font-weight: 500;
+}
+
+#sql-console summary .ms-Icon {
+    transition: transform 0.2s;
+}
+
+#sql-console[open] summary .ms-Icon {
+    transform: rotate(90deg);
+}
+
+#sql-input {
+    width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 6px;
+    font-family: 'Consolas', monospace;
+    font-size: 13px;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+#sql-run-btn {
+    margin: 6px 0 8px 0;
+}
+
+#sql-output {
+    margin-top: 8px;
+    max-height: 200px;
+    overflow: auto;
+}
+
+#sql-output table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+#sql-output th {
+    background: #f0f0f0;
+    padding: 4px 8px;
+    text-align: left;
+}
+
+#sql-output td {
+    padding: 4px 8px;
+    border-bottom: 1px solid #eee;
+}
+
+/* Modal */
+#modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+#modal-box {
+    background: white;
+    border-radius: 8px;
+    padding: 24px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+#modal-box h3 {
+    margin-top: 0;
+}
+
+#modal-box .ms-TextField {
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#modal-box textarea {
+    font-family: 'Consolas', monospace;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 6px;
+}
+
+.schema-col-name {
+    padding: 4px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.schema-col-name:focus {
+    border-color: #0078d7;
+    outline: none;
+}
+
+.ms-Button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#confirm-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1001;
+}
+
+#confirm-box {
+    background: white;
+    border-radius: 8px;
+    padding: 24px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+#confirm-box p {
+    margin: 0 0 12px 0;
+}
